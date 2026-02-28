@@ -1,0 +1,36 @@
+body { background: #1a1a1a; color: white; text-align: center; font-family: '微軟正黑體', sans-serif; overflow: hidden; margin: 0; }
+#game-container { margin-top: 30px; padding: 20px; transition: background 0.1s; }
+
+.progress-container { width: 80%; max-width: 400px; height: 20px; background: #333; border-radius: 10px; margin: 10px auto; position: relative; overflow: hidden; border: 2px solid #444; }
+#progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #8b4513, #a0522d); transition: width 0.3s, background 0.5s; }
+#progress-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 10px; color: white; text-shadow: 1px 1px 2px black; }
+
+.progress-stage1 { background: linear-gradient(90deg, #f1c40f, #f39c12) !important; }
+.progress-stage2 { background: linear-gradient(90deg, #3498db, #2980b9) !important; }
+.progress-final { background: linear-gradient(90deg, #ff4d4d, #ffd700) !important; box-shadow: 0 0 15px #f1c40f; }
+
+.hp-bar-bg { width: 120px; height: 12px; background: #444; margin: 5px auto; border-radius: 6px; overflow: hidden; border: 1px solid #000; }
+#hp-fill { width: 100%; height: 100%; background: #bb86fc; transition: width 0.1s; }
+
+#visual-area { position: relative; font-size: 80px; height: 180px; display: flex; justify-content: center; align-items: center; }
+.debris { position: absolute; font-size: 24px; pointer-events: none; animation: explode 0.8s ease-out forwards; }
+@keyframes explode {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) rotate(360deg); opacity: 0; }
+}
+
+.jump { animation: pet-jump 0.1s ease-out; }
+@keyframes pet-jump { 0% { transform: scale(1); } 50% { transform: scale(1.2) translateY(-15px); } 100% { transform: scale(1); } }
+
+/* 修正：攻擊閃爍改為紫色 */
+.hit-flash { background: rgba(187, 134, 252, 0.4) !important; }
+
+.dragon-active { animation: pulse-glow 2s infinite; font-size: 100px; }
+@keyframes pulse-glow { 0% { text-shadow: 0 0 10px #ffd700; transform: scale(1); } 50% { text-shadow: 0 0 60px #ff8c00; transform: scale(1.1); } 100% { text-shadow: 0 0 10px #ffd700; transform: scale(1); } }
+.shake-effect { animation: screen-shake 0.4s ease-in-out 2; }
+@keyframes screen-shake { 0% { transform: translate(1px, 1px); } 25% { transform: translate(-4px, -3px); } 50% { transform: translate(4px, 3px); } 100% { transform: translate(0, 0); } }
+
+#main-action-btn { padding: 15px 45px; font-size: 1.2rem; cursor: pointer; background: #f39c12; border: none; color: white; border-radius: 8px; box-shadow: 0 4px #d35400; outline: none; }
+#main-action-btn.attack { background: #6200ee; box-shadow: 0 4px #3700b3; }
+.card-btn { font-size: 70px; background: none; border: none; cursor: pointer; transition: 0.2s; }
+.card-btn:hover { transform: scale(1.2); }

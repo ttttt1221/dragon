@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="game-container">
+  <h1>地底探險：極限覺醒</h1>
+  
+  <div class="progress-container">
+    <div id="progress-bar"></div>
+    <span id="progress-text">最終目標：2000m</span>
+  </div>
+
+  <div class="stats">
+    <p>深度: <span id="depth">0</span> m</p>
+    <p id="status-text">狀態: 等待開始</p>
+    
+    <div id="enemy-hp-area" style="display:none;">
+      <p id="enemy-name" style="color: #bb86fc;">⚠️ 警告：敵人出現！</p>
+      <div class="hp-bar-bg"><div id="hp-fill"></div></div>
+      <p>HP: <span id="hp">20</span> / <span id="max-hp">20</span></p>
+    </div>
+  </div>
+  
+  <div id="visual-area">
+    <div id="pet-display">🥚</div>
+    <div id="card-area" style="display:none;">
+      <p>🃏 命運二選一！挑選一張牌：</p>
+      <button id="card-left" class="card-btn">🎴</button>
+      <button id="card-right" class="card-btn">🎴</button>
+    </div>
+  </div>
+
+  <div id="action-buttons">
+    <button id="main-action-btn">點擊後遊戲開始</button>
+    <button id="reset-btn" style="display:none; background: #e74c3c;">重新開始</button>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
